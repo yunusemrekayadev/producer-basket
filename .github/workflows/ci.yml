@@ -74,19 +74,20 @@ jobs:
           docker compose -p producer-basket-ci -f backend/compose.yml up -d
           ready=0
           for attempt in {1..60}; do
-            if docker cp producer-basket-ci-mysql-1:/var/lib/mysql/public_key.pem "$MYSQL_RSA_PUBLIC_KEY_FILE" 2>/dev/null &&
+            if docker cp producer-basket-ci-mysql-1:/var/lib/mysql/public_key.pem "$MYSQL_RSA_PUBLIC_KEY_FILE" 2>"$RUNNER_TEMP/mysql-ready.log" &&
               node --input-type=module -e "
                 import { createPool } from './backend/server.mjs';
                 const pool = createPool();
-                try { await pool.query('SELECT id FROM inventory LIMIT 1'); }
+                try { await pool.query('SELECT product_id FROM inventory LIMIT 1'); }
                 finally { await pool.end(); }
-              " >/dev/null 2>&1; then
+              " >"$RUNNER_TEMP/mysql-ready.log" 2>&1; then
               ready=1
               break
             fi
             sleep 2
           done
           if [[ "$ready" == 0 ]]; then
+            cat "$RUNNER_TEMP/mysql-ready.log"
             docker logs producer-basket-ci-mysql-1
             exit 1
           fi

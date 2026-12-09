@@ -1,4 +1,4 @@
-// CI uses the Central mirror before direct Maven Central and Plugin Portal downloads.
+// Use the Central mirror for dependencies resolved by Flutter's included build.
 def addCentralMirror(repositories) {
     repositories.maven {
         name = 'CentralMirror'
@@ -8,17 +8,20 @@ def addCentralMirror(repositories) {
 
 gradle.beforeSettings { settings ->
     addCentralMirror(settings.pluginManagement.repositories)
+    addCentralMirror(settings.dependencyResolutionManagement.repositories)
 }
 
 gradle.settingsEvaluated { settings ->
-    def repositories = settings.pluginManagement.repositories
-    if (repositories.size() == 1 && repositories.findByName('CentralMirror') != null) {
-        // Keep Gradle's default Plugin Portal when the build declares no repositories.
-        repositories.gradlePluginPortal()
+    def plugins = settings.pluginManagement.repositories
+    if (plugins.size() == 1) {
+        // Retain Gradle's default Plugin Portal.
+        plugins.gradlePluginPortal()
     }
-}
-
-gradle.beforeProject { project ->
-    addCentralMirror(project.buildscript.repositories)
-    addCentralMirror(project.repositories)
+    // Add a mirror to projects only when the build uses project repositories.
+    if (settings.dependencyResolutionManagement.repositoriesMode.get().name() == 'PREFER_PROJECT') {
+        settings.gradle.beforeProject { project ->
+            addCentralMirror(project.buildscript.repositories)
+            addCentralMirror(project.repositories)
+        }
+    }
 }
