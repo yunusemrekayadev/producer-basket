@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+  "app": "Producer Basket",
+  "configError": "The shop endpoint is misconfigured.",
+  "shop": "Shop",
+  "basket": "Basket",
+  "receipt": "Receipt",
+  "settings": "Settings",
+  "appearance": "Appearance",
+  "language": "Language",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "saveFailed": "Could not save the preference.",
+  "heading": "This week’s harvest",
+  "pickup": "Pickup point",
+  "pickupTime": "Istanbul time",
+  "localDemo": "Demo shop",
+  "emptyShop": "No pickup windows are open for orders.",
+  "sync": "Refresh availability",
+  "lastStock": "Showing the last loaded stock. Refresh before checkout.",
+  "add": "Add",
+  "remove": "Remove one",
+  "soldOut": "Sold out",
+  "remaining": "{count} left",
+  "basketEmpty": "Your basket is empty.",
+  "continueShopping": "Browse the harvest",
+  "total": "Total",
+  "place": "Reserve for pickup",
+  "payAtPickup": "Pay at pickup",
+  "confirmation": "Order reserved",
+  "code": "Pickup code",
+  "copyCode": "Copy pickup code",
+  "copied": "Pickup code copied.",
+  "noReceipt": "Your latest pickup receipt will appear here.",
+  "pending": "A reservation may already exist. Retry to get the result for the same order.",
+  "retry": "Retry order",
+  "offline": "Could not reach the shop.",
+  "stock": "Availability changed. Review the updated quantities.",
+  "price": "Prices changed. Review the latest total.",
+  "closed": "This pickup window has closed.",
+  "invalid": "The basket could not be validated.",
+  "storage": "Could not read or save the protected checkout on this device.",
+  "mismatch": "This checkout does not match its original request.",
+  "loading": "Loading the harvest",
+  "send": "Reserving stock",
+  "switchPoint": "Change pickup point?",
+  "switchPointDetail": "Changing the pickup point clears your current basket.",
+  "cancel": "Cancel",
+  "change": "Change",
+  "noCheckout": "Refresh availability to place an order.",
+  "simulated": "Simulate an offline connection",
+  "lineAmount": "Quantity {quantity}",
+  "@remaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lineAmount": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  }
+}
