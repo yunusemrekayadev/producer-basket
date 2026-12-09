@@ -1,27 +1,34 @@
-// Use the Central mirror for dependencies resolved by Flutter's included build.
-def addCentralMirror(repositories) {
-    repositories.maven {
-        name = 'CentralMirror'
-        url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+def centralMirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+def redirectCentral(repositories, mirror) {
+    repositories.withType(MavenArtifactRepository).all { repository ->
+        if (repository.url?.host in ['repo.maven.apache.org', 'repo1.maven.org']) {
+            repository.url = mirror
+        }
     }
 }
 
 gradle.beforeSettings { settings ->
-    addCentralMirror(settings.pluginManagement.repositories)
-    addCentralMirror(settings.dependencyResolutionManagement.repositories)
+    def plugins = settings.pluginManagement.repositories
+    // Gradle's Plugin Portal can redirect Central requests, so try the mirror first.
+    plugins.maven {
+        name = 'CentralMirror'
+        url = centralMirror
+    }
+    redirectCentral(plugins, centralMirror)
+    redirectCentral(settings.dependencyResolutionManagement.repositories, centralMirror)
 }
 
 gradle.settingsEvaluated { settings ->
     def plugins = settings.pluginManagement.repositories
     if (plugins.size() == 1) {
-        // Retain Gradle's default Plugin Portal.
         plugins.gradlePluginPortal()
     }
-    // Add a mirror to projects only when the build uses project repositories.
-    if (settings.dependencyResolutionManagement.repositoriesMode.get().name() == 'PREFER_PROJECT') {
-        settings.gradle.beforeProject { project ->
-            addCentralMirror(project.buildscript.repositories)
-            addCentralMirror(project.repositories)
-        }
+    settings.gradle.beforeProject { project ->
+        // Existing and future repositories can come from root and plugin builds.
+        redirectCentral(project.buildscript.repositories, centralMirror)
+        redirectCentral(project.repositories, centralMirror)
     }
 }
