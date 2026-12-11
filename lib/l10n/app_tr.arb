@@ -50,5 +50,9 @@
   "change": "Değiştir",
   "noCheckout": "Sipariş vermek için stok bilgisini yenile.",
   "simulated": "Bağlantı kesintisini simüle et",
-  "lineAmount": "Adet {quantity}"
+  "lineAmount": "Adet {quantity}",
+  "preferences": "Tercihler",
+  "demoTools": "Demo kontrolleri",
+  "showCode": "Siparişini teslim alırken bu kodu göster.",
+  "orderSummary": "Sipariş özeti"
 }

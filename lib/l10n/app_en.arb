@@ -64,5 +64,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "preferences": "Preferences",
+  "demoTools": "Demo controls",
+  "showCode": "Show this code when you collect your order.",
+  "orderSummary": "Order summary"
 }

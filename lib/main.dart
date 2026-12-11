@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import 'core/bootstrap.dart';
 import 'core/preferences.dart';
+import 'core/theme.dart';
 import 'features/basket/domain/basket_repository.dart';
 import 'features/basket/presentation/basket_cubit.dart';
 import 'features/basket/presentation/basket_pages.dart';
@@ -88,8 +89,8 @@ class _ProducerBasketAppState extends State<ProducerBasketApp> {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: Locale(preferences.language),
-          theme: _theme(Brightness.light),
-          darkTheme: _theme(Brightness.dark),
+          theme: buildMarketTheme(Brightness.light),
+          darkTheme: buildMarketTheme(Brightness.dark),
           themeMode: preferences.theme,
           routerConfig: _router,
           debugShowCheckedModeBanner: false,
@@ -109,15 +110,4 @@ class _ProducerBasketAppState extends State<ProducerBasketApp> {
       child: app,
     );
   }
-}
-
-ThemeData _theme(Brightness brightness) {
-  final colors = ColorScheme.fromSeed(
-    seedColor: const Color(0xff365c28),
-    brightness: brightness,
-    surface: brightness == Brightness.light
-        ? const Color(0xfffbf9f0)
-        : const Color(0xff171e16),
-  );
-  return ThemeData(useMaterial3: true, colorScheme: colors);
 }

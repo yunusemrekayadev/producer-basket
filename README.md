@@ -4,9 +4,35 @@ Producer Basket is a Flutter shop for weekly pickup orders from small food produ
 
 [![Producer Basket CI](https://github.com/yunusemrekayadev/producer-basket/actions/workflows/ci.yml/badge.svg)](https://github.com/yunusemrekayadev/producer-basket/actions/workflows/ci.yml)
 
-| Shop | Pickup receipt |
+## Screenshots
+
+### Light theme
+
+| Shop | Basket | Pickup receipt |
+| --- | --- | --- |
+| <img src="docs/screenshots/shop.png" width="200" alt="Shop with a harvest hero, pickup selector, and produce cards with price chips"> | <img src="docs/screenshots/basket.png" width="200" alt="Basket with pickup summary, order lines, and total card"> | <img src="docs/screenshots/receipt.png" width="200" alt="Receipt with a ticket-style pickup code and order summary"> |
+
+| Offline stock | Settings |
 | --- | --- |
-| <img src="docs/screenshots/shop.png" alt="The English demo shop shows the weekly harvest, pickup selector, and available produce" width="300"> | <img src="docs/screenshots/receipt.png" alt="The demo receipt shows the pickup window, code, reserved items, and total" width="300"> |
+| <img src="docs/screenshots/offline.png" width="200" alt="Shop showing the last loaded stock banner"> | <img src="docs/screenshots/settings.png" width="200" alt="Settings with preferences and demo controls"> |
+
+### Dark theme
+
+| Shop | Basket | Pickup receipt |
+| --- | --- | --- |
+| <img src="docs/screenshots/shop-dark.png" width="200" alt="Shop with a harvest hero, pickup selector, and produce cards with price chips in the dark theme"> | <img src="docs/screenshots/basket-dark.png" width="200" alt="Basket with pickup summary, order lines, and total card in the dark theme"> | <img src="docs/screenshots/receipt-dark.png" width="200" alt="Receipt with a ticket-style pickup code and order summary in the dark theme"> |
+
+| Offline stock | Settings |
+| --- | --- |
+| <img src="docs/screenshots/offline-dark.png" width="200" alt="Shop showing the last loaded stock banner in the dark theme"> | <img src="docs/screenshots/settings-dark.png" width="200" alt="Settings with preferences and demo controls in the dark theme"> |
+
+### Turkish
+
+| Pazar | Sepet | Pazar (koyu) | Teslim fişi (koyu) |
+| --- | --- | --- | --- |
+| <img src="docs/screenshots/shop-tr.png" width="200" alt="Turkish shop"> | <img src="docs/screenshots/basket-tr.png" width="200" alt="Turkish basket"> | <img src="docs/screenshots/shop-tr-dark.png" width="200" alt="Turkish shop in the dark theme"> | <img src="docs/screenshots/receipt-tr-dark.png" width="200" alt="Turkish receipt in the dark theme"> |
+
+Every screen is also captured as `*-tr.png` and `*-tr-dark.png` in [`docs/screenshots`](docs/screenshots).
 
 ## Features
 
@@ -16,6 +42,15 @@ Producer Basket is a Flutter shop for weekly pickup orders from small food produ
 - Browse the last loaded catalogue offline. Placing a new order requires a fresh response from the shop.
 - Switch between English and Turkish and choose light, dark, or system appearance. The Material 3 layout adapts to screen size, and controls expose labels for assistive technology.
 - Use the in-app connection switch to try offline behavior in demo mode.
+
+## Design and theming
+
+The interface uses Material 3 with a farmers' market palette: leafy greens, a harvest orange accent, and linen surfaces that turn into a quiet evening market in dark mode. All tokens live in [`lib/core/theme.dart`](lib/core/theme.dart).
+
+- `buildMarketTheme(Brightness)` derives the color scheme from a leaf green seed (`#3E7A2E`) with tuned warm surfaces and styles cards, filled inputs, buttons, badges, switches, dialogs, the navigation bar, and snack bars in one place.
+- The `MarketPalette` theme extension holds the hero gradient, the harvest accent used by the basket badge and pickup ticket, low-stock and sold-out colors, and the ticket surface. Each token has a light and a dark value, and screens read it with `context.market`.
+- The shop opens with a gradient hero that holds the pickup selector, followed by produce cards with price chips, stock indicators, and an inline quantity stepper. The basket and receipt use a pickup summary card, grouped order lines, a highlighted total, and a ticket-style pickup code.
+- Appearance follows the system by default and can be fixed to Light or Dark in **Settings**. English and Turkish strings live in `lib/l10n/app_en.arb` and `lib/l10n/app_tr.arb`. Run `flutter gen-l10n` after editing them.
 
 ## Stack and architecture
 
